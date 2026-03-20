@@ -1,38 +1,39 @@
-import { useState } from "react";
-import { useSelector, useDispatch } from "react-redux";
+import { useState } from 'react'
+import { useSelector, useDispatch } from 'react-redux'
 // Components
-import Cart from "../cart/index";
+import Cart from '../cart/index'
 // Styles
-import * as Styles from "./styles";
+import * as Styles from './styles'
 
-import { loginUser, logoutUser } from "../../redux/user/actions";
-import { selectProductsCount } from "../../redux/cart/cart.selectors";
+import { selectProductsCount } from '../../redux/cart/cart.selectors'
 
 function Header() {
-  const [cartIsVisible, setCartIsVisible] = useState(false);
+  const [cartIsVisible, setCartIsVisible] = useState(false)
 
-  const { currentUser } = useSelector((rootReducer) => rootReducer.userReducer);
-  const { products } = useSelector((rootReducer) => rootReducer.cartReducer);
-  
-  const dispatch = useDispatch();
+  const { currentUser } = useSelector((rootReducer) => rootReducer.userReducer)
+  const { products } = useSelector((rootReducer) => rootReducer.cartReducer)
+  const { logInUser, logOutUser } = useSelector(
+    (rootReducer) => rootReducer.userReducer
+  )
 
-  const productsCount = useSelector(selectProductsCount);
+  const dispatch = useDispatch()
 
+  const productsCount = useSelector(selectProductsCount)
 
   const handleCartClick = () => {
-    setCartIsVisible(true);
-  };
+    setCartIsVisible(true)
+  }
 
   const handleLoginClick = () => {
-    dispatch(loginUser({
-        name: "Agx",
-        email: "agx@example.com"
-      }));
-  };
+    dispatch(
+      logInUser({
+        name: 'Agx',
+        email: 'agx@example.com'
+      })
+    )
+  }
 
-  const handleLogoutClick = () => {
-    dispatch(logoutUser());
-  };
+  const handleLogoutClick = () => {}
 
   return (
     <Styles.Container>
@@ -48,7 +49,7 @@ function Header() {
 
       <Cart isVisible={cartIsVisible} setIsVisible={setCartIsVisible} />
     </Styles.Container>
-  );
+  )
 }
 
-export default Header;
+export default Header
