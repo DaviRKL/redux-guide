@@ -1,8 +1,7 @@
-import { combineReducers } from "redux";
-import userReducer from "./reducer";
+import { combineReducers } from 'redux'
+import userReducer from './reducer'
+import cartReducer from './cart/slice'
 
-const rootReducer = combineReducers({
-userReducer
-});
+const rootReducer = combineReducers({ userReducer, cartReducer })
 
-export default rootReducer;
+export default rootReducer

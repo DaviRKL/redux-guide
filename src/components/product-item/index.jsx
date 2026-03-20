@@ -1,18 +1,27 @@
-import { BsCartPlus } from "react-icons/bs";
+import { BsCartPlus } from 'react-icons/bs'
 
 // Components
-import CustomButton from "../custom-button/index";
+import CustomButton from '../custom-button/index'
 
 // Styles
-import * as Styles from "./styles";
+import * as Styles from './styles'
 
 // Utilities
 
+import { useDispatch } from 'react-redux'
+import { addProduct } from '../../redux/cart/slice'
+
 const ProductItem = ({ product }) => {
+  const dispatch = useDispatch()
+
+  const handleProductCLick = () => {
+    dispatch(addProduct(product))
+  };
+
   return (
     <Styles.ProductContainer>
       <Styles.ProductImage imageUrl={product.imageUrl}>
-        <CustomButton startIcon={<BsCartPlus />}>
+        <CustomButton startIcon={<BsCartPlus />} onClick={handleProductCLick}>
           Adicionar ao carrinho
         </CustomButton>
       </Styles.ProductImage>
@@ -22,7 +31,7 @@ const ProductItem = ({ product }) => {
         <p>R${product.price}</p>
       </Styles.ProductInfo>
     </Styles.ProductContainer>
-  );
-};
+  )
+}
 
-export default ProductItem;
+export default ProductItem
